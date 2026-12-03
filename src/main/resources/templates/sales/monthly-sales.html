@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: title('月次売上一覧')}"></th:block>
+</head>
+
+<body>
+	<header th:replace="~{fragment :: header}"></header>
+	<nav th:replace="~{fragment :: nav}"></nav>
+	<main>
+		<h1>月次売上一覧</h1>
+		<a th:href="@{/target/add}">目標売上を追加</a>
+
+		<div th:if="${successMsg}" th:text="${successMsg}"></div>
+
+		<div th:if="${failedMsg}" th:text="${failedMsg}"></div>
+		<div class="table-wrapper">
+			<table>
+				<thead>
+					<tr>
+						<th>年月</th>
+						<th>売上合計</th>
+						<th>目標金額</th>
+						<th>達成率</th>
+						<th>操作</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="summary : ${monthlySales}">
+						<td th:text="${ summary.salesMonth }"></td>
+						<td th:text="${#numbers.formatInteger(summary.totalAmount, 1, 'COMMA') + '円'}"></td>
+						<td th:text="${#numbers.formatInteger(summary.targetAmount, 1, 'COMMA') + '円'}"></td>
+						<td th:text="${summary.achievementRate == null ? '算出不可' : #numbers.formatDecimal(summary.achievementRate, 1, 2) + '%'}"
+							th:style="${summary.achievementRate == null ? '' : (summary.achievementRate >= 100 ? 'color: green;' : (summary.achievementRate < 80 ? 'color: red;' : 'color: orange;'))}">
+						</td>
+						<td class="action-cell">
+							<!-- 目標売上の編集ボタン -->
+							<a class="edit-button"
+								th:href="@{/target/edit/{salesMonth}(salesMonth=${summary.salesMonth})}">
+								編集
+							</a>
+
+							<form th:action="@{/target/delete}" method="post"
+								onsubmit="return confirm('この月の目標売上を削除しますか？');">
+								<input type="hidden" name="targetMonth" th:value="${summary.salesMonth}">
+								<button type="submit">削除</button>
+							</form>
+						</td>
+					</tr>
+				</tbody>
+
+			</table>
+		</div>
+		<p>
+			全期間売上合計：
+			<span th:text="${#numbers.formatInteger(totalSalesAmount, 1, 'COMMA') + '円'}"></span>
+		</p>
+	</main>
+	<footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+
+</html>

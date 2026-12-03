@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: title('目標売上編集')}"></th:block>
+</head>
+
+<body>
+	<header th:replace="~{fragment :: header}"></header>
+	<nav th:replace="~{fragment :: nav}"></nav>
+	<main>
+		<h1>目標売上編集</h1>
+		<form th:action="@{/target/update}" method="post" th:object="${salesTargetForm}">
+			<input type="hidden" th:field="*{targetMonth}">
+			<div>
+				<label for="targetAmount">目標売上金額：</label>
+				<input type="number" th:field="*{targetAmount}" min="1">
+			</div>
+			<div th:if="${#fields.hasErrors('targetAmount')}" th:errors="*{targetAmount}"></div>
+			<button type="submit">更新</button>
+		</form>
+	</main>
+	<footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+
+</html>

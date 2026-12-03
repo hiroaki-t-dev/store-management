@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: title('商品一覧')}"></th:block>
+</head>
+
+<body>
+
+	<header th:replace="~{fragment :: header}"></header>
+	<nav th:replace="~{fragment :: nav}"></nav>
+
+	<main>
+		<h1>商品一覧</h1>
+
+		<!-- 商品登録画面へのリンク -->
+		<a th:href="@{/products/add}">商品を登録</a>
+
+		<!-- 商品登録完了メッセージ -->
+		<p th:if="${successMsg}" th:text="${successMsg}"></p>
+
+		<!-- 商品一覧テーブル -->
+		<div class="table-wrapper">
+			<table>
+				<thead>
+					<tr>
+						<th>商品ID</th>
+						<th>商品名</th>
+						<th>単価</th>
+						<th>販売状態</th>
+						<th>操作</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<!-- 商品情報を1件ずつ表示する -->
+					<tr th:each="product : ${productList}">
+						<td th:text="${product.id}"></td>
+						<td th:text="${product.name}"></td>
+						<td th:text="${#numbers.formatInteger(product.price, 1, 'COMMA') + '円'}"></td>
+
+						<!-- 商品の販売状態を表示する -->
+						<td>
+							<span th:if="${product.status == 'ACTIVE'}">販売中</span>
+							<span th:if="${product.status == 'INACTIVE'}">販売停止</span>
+						</td>
+
+						<!-- 商品の操作 -->
+						<td class="action-cell">
+							<!-- 商品編集 -->
+							<a th:href="@{/products/edit/{id}(id=${product.id})}" class="edit-button">編集</a>
+
+							<!-- 販売中の場合は販売停止ボタンを表示 -->
+							<form th:if="${product.status == 'ACTIVE'}"
+								th:action="@{/products/inactive/{id}(id=${product.id})}" method="post"
+								style="display: inline;" onsubmit="return confirm('この商品の販売を停止しますか？');">
+
+								<button type="submit">販売停止</button>
+							</form>
+
+							<!-- 販売停止中の場合は販売再開ボタンを表示 -->
+							<form th:if="${product.status == 'INACTIVE'}"
+								th:action="@{/products/active/{id}(id=${product.id})}" method="post"
+								style="display: inline;" onsubmit="return confirm('この商品の販売を再開しますか？');">
+
+								<button type="submit">販売再開</button>
+							</form>
+						</td>
+
+					</tr>
+
+					<!-- 商品が0件の場合に表示する -->
+					<tr th:if="${#lists.isEmpty(productList)}">
+						<td colspan="5">商品が登録されていません。</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+
+</html>

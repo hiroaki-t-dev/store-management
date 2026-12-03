@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: title('売上一覧')}"></th:block>
+</head>
+
+<body>
+
+	<header th:replace="~{fragment :: header}"></header>
+	<nav th:replace="~{fragment :: nav}"></nav>
+
+	<main>
+		<h1>売上一覧</h1>
+
+		<!-- ADMIN専用の売上登録ボタン -->
+		<th:block sec:authorize="hasRole('ADMIN')">
+			<a th:href="@{/sales/add}" class="edit-button">売上登録</a>
+		</th:block>
+
+		<!-- 売上登録・更新・削除の成功メッセージ -->
+		<div th:if="${successMsg}" th:text="${successMsg}"></div>
+
+		<!-- 処理失敗時のメッセージ -->
+		<div th:if="${failedMsg}" th:text="${failedMsg}"></div>
+		<div class="table-wrapper">
+			<table>
+				<thead>
+					<tr>
+						<th>売上ID</th>
+						<th>売上日時</th>
+						<th>担当スタッフID</th>
+						<th>担当スタッフ名</th>
+						<th>合計金額</th>
+						<th>操作</th>
+					</tr>
+				</thead>
+
+
+				<tbody>
+					<!-- 売上データを1件ずつ表示する -->
+					<tr th:each="sale : ${sales}" th:onclick="|location.href='@{/sales/detail/{id}(id=${sale.id})}'|"
+						style="cursor: pointer;">
+
+						<td th:text="${sale.id}"></td>
+						<td th:text="${#temporals.format(sale.saleDate, 'yyyy/MM/dd HH:mm')}"></td>
+						<td th:text="${sale.staffId}"></td>
+						<td th:text="${sale.staffName}"></td>
+						<td th:text="${#numbers.formatInteger(sale.amount, 1, 'COMMA') + '円'}"></td>
+
+						<!-- ADMINには編集・削除操作を表示する -->
+						<td sec:authorize="hasRole('ADMIN')" class="action-cell">
+							<a class="edit-button" th:href="@{/sales/edit/{id}(id=${sale.id})}"
+								onclick="event.stopPropagation();">
+								編集
+							</a>
+
+							<!-- 削除前に確認ダイアログを表示する -->
+							<form th:action="@{/sales/delete/{id}(id=${sale.id})}" method="post"
+								onclick="event.stopPropagation();" onsubmit="return confirm('この売上データを削除しますか？');">
+								<button type="submit">削除</button>
+							</form>
+						</td>
+
+						<!-- USERには閲覧のみと表示する -->
+						<td sec:authorize="hasRole('USER')">
+							閲覧のみ
+						</td>
+					</tr>
+
+					<!-- 売上データが0件の場合に表示する -->
+					<tr th:if="${#lists.isEmpty(sales)}">
+						<td colspan="6">売上データがありません。</td>
+					</tr>
+				</tbody>
+
+			</table>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: title('パスワード変更')}"></th:block>
+</head>
+
+<body>
+
+	<header th:replace="~{fragment :: header}"></header>
+	<nav th:replace="~{fragment :: nav}"></nav>
+
+	<main>
+
+		<h1>パスワード変更</h1>
+
+		<!-- パスワード変更時の業務エラーを表示する -->
+		<div th:if="${errorMsg}" th:text="${errorMsg}"></div>
+
+		<!-- パスワード変更フォーム -->
+		<form th:action="@{/password/change}" method="post" th:object="${passwordChangeForm}">
+
+			<div>
+				<label for="currentPassword">現在のパスワード：</label>
+				<input type="password" th:field="*{currentPassword}" autocomplete="current-password">
+			</div>
+
+			<!-- 現在のパスワードの入力エラーを表示する -->
+			<div th:if="${#fields.hasErrors('currentPassword')}"
+				th:errors="*{currentPassword}"></div>
+
+			<div>
+				<label for="newPassword">新しいパスワード：</label>
+				<input type="password" th:field="*{newPassword}" autocomplete="new-password">
+			</div>
+
+			<!-- 新しいパスワードの入力エラーを表示する -->
+			<div th:if="${#fields.hasErrors('newPassword')}"
+				th:errors="*{newPassword}"></div>
+
+			<div>
+				<label for="confirmPassword">確認用パスワード：</label>
+				<input type="password" th:field="*{confirmPassword}" autocomplete="new-password">
+			</div>
+
+			<!-- 確認用パスワードの入力エラーを表示する -->
+			<div th:if="${#fields.hasErrors('confirmPassword')}"
+				th:errors="*{confirmPassword}"></div>
+
+			<button type="submit">変更</button>
+
+		</form>
+
+	</main>
+
+	<footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+</html>

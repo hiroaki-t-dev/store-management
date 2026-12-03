@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+    <th:block th:replace="~{fragment :: title('月別売上履歴')}"></th:block>
+
+    <!-- グラフ表示に使用するChart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <header th:replace="~{fragment :: header}"></header>
+
+    <!-- USER専用ナビゲーション -->
+    <nav th:replace="~{fragment :: nav}"></nav>
+
+    <main class="container">
+
+        <h1>月別売上履歴</h1>
+
+        <section>
+            <h2>月別売上推移</h2>
+
+            <div class="chart-container">
+                <canvas id="monthlySalesChart"></canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>売上一覧</h2>
+			<div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>対象月</th>
+                        <th>売上合計</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="monthlySales : ${monthlySalesList}">
+                        <td th:text="${monthlySales.salesMonth}"></td>
+                        <td>
+                            <span th:text="${#numbers.formatInteger(
+                                monthlySales.totalAmount, 1, 'COMMA')}"></span> 円
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(monthlySalesList)}">
+                        <td colspan="2">売上履歴がありません。</td>
+                    </tr>
+                </tbody>
+            </table>
+						</div>
+        </section>
+
+    </main>
+
+    <!-- 共通フッター -->
+    <footer th:replace="~{fragment :: footer}"></footer>
+
+    <!-- 月別売上グラフ -->
+    <script th:inline="javascript">
+
+        const monthlySalesList = /*[[${monthlySalesList}]]*/[];
+
+        // 古い月から順番に並べる
+        const sortedSalesList = [...monthlySalesList].reverse();
+
+        // グラフの横軸に表示する月
+        const labels = sortedSalesList.map(
+            sales => sales.salesMonth
+        );
+
+        // グラフの縦軸に表示する売上金額
+        const amounts = sortedSalesList.map(
+            sales => sales.totalAmount
+        );
+
+        const ctx = document.getElementById('monthlySalesChart');
+
+        // 月別売上の棒グラフを作成する
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: '月別売上',
+                    data: amounts,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return value.toLocaleString() + '円';
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.parsed.y.toLocaleString() + '円';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+
+</body>
+</html>

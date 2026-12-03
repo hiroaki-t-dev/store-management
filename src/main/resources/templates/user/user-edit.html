@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+    <th:block th:replace="~{fragment :: title('ユーザー編集')}"></th:block>
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <header th:replace="~{fragment :: header}"></header>
+
+    <!-- 共通ナビゲーション -->
+    <nav th:replace="~{fragment :: nav}"></nav>
+
+    <main>
+
+        <h1>ユーザー編集</h1>
+		<!-- 処理失敗時のメッセージ -->
+		<div th:if="${failedMsg}" th:text="${failedMsg}"></div>
+
+        <!-- 編集フォーム -->
+        <form th:action="@{/users/user-edit/{id}(id=${user.id})}"
+              th:object="${userEditForm}"
+              method="post">
+
+            <!-- ログインID -->
+            <div>
+                <label>ログインID</label>
+                <input type="text"
+                       th:value="${user.username}"
+                       disabled>
+            </div>
+
+            <!-- ユーザー区分 -->
+            <div>
+                <label>ユーザー区分</label>
+
+                <div>
+                    <label>
+                        <input type="radio"
+                               th:field="*{role}"
+                               value="ADMIN"
+                               onchange="updateForm()">
+                        管理者
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               th:field="*{role}"
+                               value="USER"
+                               onchange="updateForm()">
+                        一般ユーザー
+                    </label>
+                </div>
+
+                <p th:if="${#fields.hasErrors('role')}"
+                   th:errors="*{role}">
+                </p>
+            </div>
+
+            <!-- ADMIN用の名前入力欄 -->
+            <div id="adminNameArea">
+                <label for="name">管理者名</label>
+
+                <input type="text"
+                       id="name"
+                       th:field="*{name}"
+                       maxlength="100">
+
+                <p th:if="${#fields.hasErrors('name')}"
+                   th:errors="*{name}">
+                </p>
+            </div>
+
+            <!-- USER用のスタッフ選択欄 -->
+            <div id="staffArea">
+                <label for="staffId">スタッフ名</label>
+
+                <select id="staffId"
+                        th:field="*{staffId}">
+
+                    <option value="">スタッフを選択してください</option>
+
+                    <option th:each="staff : ${staffList}"
+                            th:value="${staff.id}"
+                            th:text="${staff.name}">
+                    </option>
+
+                </select>
+
+                <p th:if="${#fields.hasErrors('staffId')}"
+                   th:errors="*{staffId}">
+                </p>
+            </div>
+
+            <!-- 更新ボタン -->
+            <button type="submit">更新する</button>
+
+        </form>
+
+        <!-- 一覧画面へ戻る -->
+        <p>
+            <a th:href="@{/users/user-list}">
+                ユーザー一覧へ戻る
+            </a>
+        </p>
+
+    </main>
+
+    <!-- 共通フッター -->
+    <footer th:replace="~{fragment :: footer}"></footer>
+
+    <!-- ユーザー区分に応じて入力欄を切り替える -->
+    <script>
+        function updateForm() {
+
+            const selectedRole =
+                document.querySelector('input[name="role"]:checked');
+
+            const adminNameArea =
+                document.getElementById('adminNameArea');
+
+            const staffArea =
+                document.getElementById('staffArea');
+
+            const nameInput =
+                document.getElementById('name');
+
+            const staffSelect =
+                document.getElementById('staffId');
+
+            if (!selectedRole) {
+                adminNameArea.style.display = 'none';
+                staffArea.style.display = 'none';
+
+                nameInput.disabled = true;
+                staffSelect.disabled = true;
+
+                return;
+            }
+
+            if (selectedRole.value === 'ADMIN') {
+
+                adminNameArea.style.display = 'block';
+                staffArea.style.display = 'none';
+
+                nameInput.disabled = false;
+                staffSelect.disabled = true;
+
+            } else {
+
+                adminNameArea.style.display = 'none';
+                staffArea.style.display = 'block';
+
+                nameInput.disabled = true;
+                staffSelect.disabled = false;
+            }
+        }
+
+        // 初期表示時にも入力欄を切り替える
+        document.addEventListener('DOMContentLoaded', updateForm);
+    </script>
+
+</body>
+</html>

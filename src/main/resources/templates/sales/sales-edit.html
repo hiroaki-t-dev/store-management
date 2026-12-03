@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+    <th:block th:replace="~{fragment :: title('売上編集')}"></th:block>
+</head>
+<body>
+    <header th:replace="~{fragment :: header}"></header>
+    <nav th:replace="~{fragment :: nav}"></nav>
+    <main>
+        <h1>売上編集</h1>
+        <form th:action="@{/sales/update}" method="post" th:object="${salesForm}">
+            <!-- 更新対象の売上IDを保持する -->
+            <input type="hidden" th:field="*{id}">
+
+            <!-- 担当スタッフを選択する -->
+            <div>
+                <label for="staffId">担当スタッフ：</label>
+                <select th:field="*{staffId}">
+                    <option value="">スタッフを選択してください</option>
+                    <option th:each="staff : ${staffList}"
+                            th:value="${staff.id}"
+                            th:text="${staff.name}">
+                    </option>
+                </select>
+            </div>
+            <div th:if="${#fields.hasErrors('staffId')}"
+                 th:errors="*{staffId}"></div>
+
+            <!-- 売上日時を入力する -->
+            <div>
+                <label for="saleDate">売上日時：</label>
+                <input type="datetime-local" th:field="*{saleDate}">
+            </div>
+            <div th:if="${#fields.hasErrors('saleDate')}"
+                 th:errors="*{saleDate}"></div>
+
+            <!-- 商品情報を入力する -->
+            <h2>商品内訳</h2>
+            <div id="sales-item-list">
+                <div class="sales-item-row"
+                     th:each="item, stat : *{items}"
+                     th:classappend="${item.manualEntry} ? ' manual-item-row' : ''">
+
+                    <!-- 手入力商品の場合 -->
+                    <div th:if="${item.manualEntry}">
+                        <input type="hidden"
+                               th:field="*{items[__${stat.index}__].productId}"
+                               data-field="productId">
+                        <input type="hidden"
+                               th:field="*{items[__${stat.index}__].manualEntry}"
+                               data-field="manualEntry">
+
+                        <div class="sales-item-input-row">
+                            <div class="product-name-input">
+                                <label>商品名：</label>
+                                <input type="text"
+                                       maxlength="100"
+                                       th:field="*{items[__${stat.index}__].productName}"
+                                       data-field="productName">
+                            </div>
+
+                            <div class="unit-price-input">
+                                <label>販売単価：</label>
+                                <div class="unit-price-field">
+                                    <input type="number"
+                                           min="1"
+                                           step="1"
+                                           th:field="*{items[__${stat.index}__].unitPrice}"
+                                           data-field="unitPrice">
+                                    円
+                                </div>
+                            </div>
+
+                            <div class="quantity-input">
+                                <label>数量：</label>
+                                <input type="number"
+                                       min="1"
+                                       step="1"
+                                       th:field="*{items[__${stat.index}__].quantity}"
+                                       data-field="quantity">
+                            </div>
+
+                            <button type="button" class="remove-item-button">
+                                削除
+                            </button>
+                        </div>
+
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('items[' + stat.index + '].productName')}"
+                             th:errors="*{items[__${stat.index}__].productName}">
+                        </div>
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('items[' + stat.index + '].unitPrice')}"
+                             th:errors="*{items[__${stat.index}__].unitPrice}">
+                        </div>
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('items[' + stat.index + '].quantity')}"
+                             th:errors="*{items[__${stat.index}__].quantity}">
+                        </div>
+
+                        <div class="sales-item-price">
+                            小計：
+                            <span class="item-subtotal">0円</span>
+                        </div>
+                    </div>
+
+                    <!-- 通常商品の場合 -->
+                    <div th:unless="${item.manualEntry}">
+                        <div class="sales-item-input-row">
+                            <div class="product-select">
+                                <label>商品：</label>
+                                <select th:field="*{items[__${stat.index}__].productId}"
+                                        data-field="productId">
+                                    <option value="">商品を選択してください</option>
+                                    <option th:each="product : ${productList}"
+                                            th:value="${product.id}"
+                                            th:data-price="${product.price}"
+                                            th:data-name="${product.name}"
+                                            th:text="${product.name + '（' + #numbers.formatInteger(product.price, 1, 'COMMA') + '円）'}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="unit-price-display">
+                                <label>販売単価：</label>
+                                <span class="unit-price">-</span>
+                            </div>
+
+                            <div class="quantity-input">
+                                <label>数量：</label>
+                                <input type="number"
+                                       min="1"
+                                       step="1"
+                                       th:field="*{items[__${stat.index}__].quantity}"
+                                       data-field="quantity">
+                            </div>
+
+                            <button type="button" class="remove-item-button">
+                                削除
+                            </button>
+                        </div>
+
+                        <input type="hidden"
+                               th:field="*{items[__${stat.index}__].manualEntry}"
+                               data-field="manualEntry">
+                        <input type="hidden"
+                               th:field="*{items[__${stat.index}__].productName}"
+                               data-field="productName">
+                        <input type="hidden"
+                               th:field="*{items[__${stat.index}__].unitPrice}"
+                               data-field="unitPrice">
+
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('items[' + stat.index + '].productName')}"
+                             th:errors="*{items[__${stat.index}__].productName}">
+                        </div>
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('items[' + stat.index + '].unitPrice')}"
+                             th:errors="*{items[__${stat.index}__].unitPrice}">
+                        </div>
+                        <div class="field-error"
+                             th:if="${#fields.hasErrors('items[' + stat.index + '].quantity')}"
+                             th:errors="*{items[__${stat.index}__].quantity}">
+                        </div>
+
+                        <div class="sales-item-price">
+                            小計：
+                            <span class="item-subtotal">0円</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 商品追加ボタン -->
+            <div>
+                <button type="button" id="add-item-button">商品を追加</button>
+                <button type="button" id="add-manual-item-button">手入力</button>
+            </div>
+
+            <!-- 通常商品の入力欄のひな形 -->
+            <template id="normal-item-template">
+                <div class="sales-item-row">
+                    <div class="sales-item-input-row">
+                        <div class="product-select">
+                            <label>商品：</label>
+                            <select data-field="productId">
+                                <option value="">商品を選択してください</option>
+                                <option th:each="product : ${productList}"
+                                        th:value="${product.id}"
+                                        th:data-price="${product.price}"
+                                        th:data-name="${product.name}"
+                                        th:text="${product.name + '（' + #numbers.formatInteger(product.price, 1, 'COMMA') + '円）'}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="unit-price-display">
+                            <label>販売単価：</label>
+                            <span class="unit-price">-</span>
+                        </div>
+
+                        <div class="quantity-input">
+                            <label>数量：</label>
+                            <input type="number"
+                                   min="1"
+                                   step="1"
+                                   data-field="quantity">
+                        </div>
+
+                        <button type="button" class="remove-item-button">
+                            削除
+                        </button>
+                    </div>
+
+                    <input type="hidden" data-field="manualEntry" value="false">
+                    <input type="hidden" data-field="productName">
+                    <input type="hidden" data-field="unitPrice">
+
+                    <div class="sales-item-price">
+                        小計：
+                        <span class="item-subtotal">0円</span>
+                    </div>
+                </div>
+            </template>
+
+            <!-- 手入力商品の入力欄のひな形 -->
+            <template id="manual-item-template">
+                <div class="sales-item-row manual-item-row">
+                    <input type="hidden" data-field="productId" value="">
+                    <input type="hidden" data-field="manualEntry" value="true">
+
+                    <div class="sales-item-input-row">
+                        <div class="product-name-input">
+                            <label>商品名：</label>
+                            <input type="text"
+                                   maxlength="100"
+                                   data-field="productName">
+                        </div>
+
+                        <div class="unit-price-input">
+                            <label>販売単価：</label>
+                            <div class="unit-price-field">
+                                <input type="number"
+                                       min="1"
+                                       step="1"
+                                       data-field="unitPrice">
+                                円
+                            </div>
+                        </div>
+
+                        <div class="quantity-input">
+                            <label>数量：</label>
+                            <input type="number"
+                                   min="1"
+                                   step="1"
+                                   data-field="quantity">
+                        </div>
+
+                        <button type="button" class="remove-item-button">
+                            削除
+                        </button>
+                    </div>
+
+                    <div class="sales-item-price">
+                        小計：
+                        <span class="item-subtotal">0円</span>
+                    </div>
+                </div>
+            </template>
+
+            <!-- 売上合計を表示する -->
+            <div>
+                <h3>商品別数量</h3>
+                <div id="product-quantity-summary"></div>
+                <p>
+                    総個数：
+                    <span id="total-quantity">0</span>個
+                </p>
+                <p>
+                    合計金額：
+                    <span id="total-amount">0円</span>
+                </p>
+            </div>
+
+            <div>
+                <button type="submit">更新</button>
+            </div>
+        </form>
+    </main>
+
+    <footer th:replace="~{fragment :: footer}"></footer>
+
+    <script>
+        const itemList = document.getElementById("sales-item-list");
+        const addButton = document.getElementById("add-item-button");
+        const manualAddButton =
+            document.getElementById("add-manual-item-button");
+
+        // 金額を3桁区切りで表示する
+        function formatPrice(price) {
+            return new Intl.NumberFormat("ja-JP").format(price) + "円";
+        }
+
+        // 商品行の入力欄を取得する
+        function getRowValues(row) {
+            const manual = row.classList.contains("manual-item-row");
+
+            if (manual) {
+                return {
+                    productName: row.querySelector('[data-field="productName"]').value.trim(),
+                    unitPrice: Number(row.querySelector('[data-field="unitPrice"]').value),
+                    quantity: Number(row.querySelector('[data-field="quantity"]').value),
+                    unitPriceElement: null
+                };
+            }
+
+            const productSelect = row.querySelector("select");
+            const selectedOption =
+                productSelect.options[productSelect.selectedIndex];
+
+            return {
+                productName: selectedOption.dataset.name || "",
+                unitPrice: Number(selectedOption.dataset.price || 0),
+                quantity: Number(row.querySelector('[data-field="quantity"]').value),
+                unitPriceElement: row.querySelector(".unit-price")
+            };
+        }
+
+        // 商品ごとの金額と全体の合計を更新する
+        function updatePrices() {
+            let totalAmount = 0;
+            let totalQuantity = 0;
+            const productQuantities = new Map();
+            const rows = itemList.querySelectorAll(".sales-item-row");
+
+            rows.forEach(row => {
+                const values = getRowValues(row);
+                const subtotalElement = row.querySelector(".item-subtotal");
+                let subtotal = 0;
+
+                if (
+                    values.productName &&
+                    Number.isSafeInteger(values.unitPrice) &&
+                    values.unitPrice > 0 &&
+                    Number.isSafeInteger(values.quantity) &&
+                    values.quantity > 0
+                ) {
+                    subtotal = values.unitPrice * values.quantity;
+
+                    if (Number.isSafeInteger(subtotal)) {
+                        totalQuantity += values.quantity;
+                        totalAmount += subtotal;
+
+                        const currentQuantity =
+                            productQuantities.get(values.productName) || 0;
+
+                        productQuantities.set(
+                            values.productName,
+                            currentQuantity + values.quantity
+                        );
+                    } else {
+                        subtotal = 0;
+                    }
+                }
+
+                if (values.unitPriceElement) {
+                    values.unitPriceElement.textContent =
+                        formatPrice(values.unitPrice);
+                }
+
+                subtotalElement.textContent = formatPrice(subtotal);
+            });
+
+            // 商品ごとの数量を画面に表示する
+            const summary =
+                document.getElementById("product-quantity-summary");
+
+            summary.replaceChildren();
+
+            productQuantities.forEach((quantity, productName) => {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = productName + "：" + quantity + "個";
+                summary.appendChild(paragraph);
+            });
+
+            document.getElementById("total-quantity").textContent =
+                totalQuantity;
+
+            document.getElementById("total-amount").textContent =
+                formatPrice(totalAmount);
+        }
+
+        // 商品入力欄の番号を振り直す
+        function updateItemIndexes() {
+            const rows = itemList.querySelectorAll(".sales-item-row");
+
+            rows.forEach((row, index) => {
+                row.querySelectorAll("[data-field]").forEach(input => {
+                    const field = input.dataset.field;
+                    input.name = `items[${index}].${field}`;
+                    input.id = `items${index}.${field}`;
+                });
+            });
+
+            // 商品入力欄が1行だけの場合は削除できないようにする
+            rows.forEach(row => {
+                row.querySelector(".remove-item-button").disabled =
+                    rows.length === 1;
+            });
+
+            updatePrices();
+        }
+
+        // 商品を選択したら商品名と現在価格を設定する
+        itemList.addEventListener("change", event => {
+            if (event.target.tagName === "SELECT") {
+                const row = event.target.closest(".sales-item-row");
+                const selectedOption =
+                    event.target.options[event.target.selectedIndex];
+
+                const nameInput =
+                    row.querySelector('[data-field="productName"]');
+
+                const priceInput =
+                    row.querySelector('[data-field="unitPrice"]');
+
+                if (event.target.value) {
+                    nameInput.value = selectedOption.dataset.name || "";
+                    priceInput.value = selectedOption.dataset.price || "";
+                } else {
+                    nameInput.value = "";
+                    priceInput.value = "";
+                }
+
+                updatePrices();
+            }
+        });
+
+        // 数量や手入力内容が変更されたら金額を再計算する
+        itemList.addEventListener("input", updatePrices);
+
+        // 通常の商品選択欄を追加する
+        addButton.addEventListener("click", () => {
+            const template =
+                document.getElementById("normal-item-template");
+
+            const newRow =
+                template.content.firstElementChild.cloneNode(true);
+
+            itemList.appendChild(newRow);
+            updateItemIndexes();
+        });
+
+        // 手入力用の商品行を追加する
+        manualAddButton.addEventListener("click", () => {
+            const template =
+                document.getElementById("manual-item-template");
+
+            const newRow =
+                template.content.firstElementChild.cloneNode(true);
+
+            itemList.appendChild(newRow);
+            updateItemIndexes();
+        });
+
+        // 商品入力欄を削除する
+        itemList.addEventListener("click", event => {
+            if (event.target.classList.contains("remove-item-button")) {
+                const rows = itemList.querySelectorAll(".sales-item-row");
+
+                if (rows.length > 1) {
+                    event.target.closest(".sales-item-row").remove();
+                    updateItemIndexes();
+                }
+            }
+        });
+
+        // 初期表示時に削除ボタンと金額を設定する
+        updateItemIndexes();
+    </script>
+</body>
+</html>

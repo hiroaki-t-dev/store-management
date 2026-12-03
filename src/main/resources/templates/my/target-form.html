@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+    <th:block th:replace="~{fragment :: title('個人売上目標設定')}"></th:block>
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <header th:replace="~{fragment :: header}"></header>
+
+    <!-- USER専用ナビゲーション -->
+    <nav th:replace="~{fragment :: nav}"></nav>
+
+    <main class="container">
+
+		<h1>個人売上目標設定</h1>
+
+		<!-- 処理成功時のメッセージ -->
+		<div th:if="${successMsg}" th:text="${successMsg}"></div>
+
+		<!-- 処理失敗時のメッセージ -->
+		<div th:if="${failedMsg}" th:text="${failedMsg}"></div>
+
+        <!-- 個人目標の新規登録フォーム -->
+        <form th:action="@{/my/target/add}"
+              th:object="${staffSalesTargetForm}"
+              method="post">
+
+            <!-- CSRF対策用トークン -->
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <div>
+                <label for="targetMonth">対象月</label>
+                <input type="month"
+                       id="targetMonth"
+                       th:field="*{targetMonth}">
+
+                <!-- 対象月の入力エラーを表示 -->
+                <p th:if="${#fields.hasErrors('targetMonth')}"
+                   th:errors="*{targetMonth}"
+                   class="error"></p>
+            </div>
+
+            <div>
+                <label for="targetAmount">目標金額</label>
+                <input type="number"
+                       id="targetAmount"
+                       th:field="*{targetAmount}"
+                       min="1"
+                       placeholder="例：500000">
+
+                <!-- 目標金額の入力エラーを表示 -->
+                <p th:if="${#fields.hasErrors('targetAmount')}"
+                   th:errors="*{targetAmount}"
+                   class="error"></p>
+            </div>
+
+            <button type="submit">目標を登録</button>
+        </form>
+
+        <hr>
+
+        <h2>登録済みの目標</h2>
+
+        <!-- 登録済みの個人目標一覧 -->
+        <table>
+            <thead>
+                <tr>
+                    <th>対象月</th>
+                    <th>目標金額</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="target : ${staffSalesTargets}">
+
+                    <!-- 対象年月を日本語形式で表示 -->
+                    <td th:text="${#temporals.format(
+                        target.targetMonth, 'yyyy年MM月')}"></td>
+
+                    <!-- 目標金額を3桁区切りで表示 -->
+                    <td th:text="${#numbers.formatInteger(
+                        target.targetAmount, 1, 'COMMA')} + '円'"></td>
+
+						<td class="action-cell">
+						<!-- 対象月の目標編集画面へ移動 -->
+						<a class="edit-button"
+						   th:href="@{/my/target/edit/{month}(
+						    month=${#temporals.format(
+						        target.targetMonth, 'yyyy-MM')})}">
+						    編集
+						</a>
+
+                        <!-- 個人目標の削除フォーム -->
+                        <form th:action="@{/my/target/delete}"
+                              method="post"
+                              style="display:inline">
+
+                            <!-- CSRF対策用トークン -->
+                            <input type="hidden"
+                                   th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}">
+
+                            <!-- 削除対象の年月を送信 -->
+                            <input type="hidden"
+                                   name="targetMonth"
+                                   th:value="${#temporals.format(
+                                       target.targetMonth, 'yyyy-MM')}">
+
+                            <button type="submit"
+                                    onclick="return confirm('この目標を削除しますか？')">
+                                削除
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <!-- 目標が登録されていない場合の表示 -->
+                <tr th:if="${#lists.isEmpty(staffSalesTargets)}">
+                    <td colspan="3">登録された目標はありません。</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </main>
+
+    <!-- 共通フッター -->
+    <footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+</html>

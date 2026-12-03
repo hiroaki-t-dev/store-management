@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: title('監査ログ一覧')}"></th:block>
+</head>
+
+<body>
+
+	<header th:replace="~{fragment :: header}"></header>
+
+	<nav th:replace="~{fragment :: nav}"></nav>
+
+	<main>
+		<h2>監査ログ一覧</h2>
+		<div class="audit-table-wrapper">
+			<table class="audit-table">
+				<thead>
+					<tr>
+						<th>操作日時</th>
+						<th>操作者ID</th>
+						<th>操作内容</th>
+						<th>対象ID</th>
+						<th>変更前</th>
+						<th>変更後</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr th:each="log : ${auditLogs}">
+						<td th:text="${#temporals.format(log.createdAt, 'yyyy/MM/dd HH:mm:ss')}"></td>
+						<td th:text="|${log.actorUserId}：${log.actorName}|"></td>
+						<td th:text="${log.action == 'CREATE' ? '登録' :
+					log.action == 'UPDATE' ? '編集' :
+					log.action == 'DELETE' ? '削除' : '不明'}"></td>
+						<td th:text="${log.entityId}"></td>
+						<td class="json-cell" th:text="${log.oldValues}"></td>
+						<td class="json-cell" th:text="${log.newValues}"></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+
+</html>

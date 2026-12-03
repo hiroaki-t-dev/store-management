@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: title('商品編集')}"></th:block>
+</head>
+
+<body>
+
+	<header th:replace="~{fragment :: header}"></header>
+	<nav th:replace="~{fragment :: nav}"></nav>
+
+	<main>
+		<h1>商品編集</h1>
+
+		<!-- 商品編集フォーム -->
+		<form th:action="@{/products/update}" th:object="${productForm}" method="post">
+
+			<!-- 更新対象の商品ID -->
+			<input type="hidden" name="id" th:value="${productId}">
+
+			<!-- 商品名 -->
+			<div>
+				<label for="name">商品名</label>
+				<input type="text" id="name" th:field="*{name}" maxlength="100" required>
+			</div>
+
+			<!-- 商品価格 -->
+			<div>
+				<label for="price">商品価格</label>
+				<input type="number" id="price" th:field="*{price}" min="1" step="1" required>
+			</div>
+
+			<button type="submit">更新</button>
+		</form>
+
+		<!-- 商品一覧へ戻る -->
+		<a th:href="@{/products}">商品一覧へ戻る</a>
+	</main>
+
+	<footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+    <th:block th:replace="~{fragment :: title('売上詳細')}"></th:block>
+</head>
+
+<body>
+
+    <header th:replace="~{fragment :: header}"></header>
+    <nav th:replace="~{fragment :: nav}"></nav>
+
+    <main>
+        <h1>売上詳細</h1>
+
+        <!-- 売上の基本情報 -->
+        <h2>売上情報</h2>
+
+        <table>
+            <tbody>
+                <tr>
+                    <th>売上ID</th>
+                    <td th:text="${sale.id}"></td>
+                </tr>
+                <tr>
+                    <th>売上日時</th>
+                    <td th:text="${sale.saleDate}"></td>
+                </tr>
+                <tr>
+                    <th>担当スタッフID</th>
+                    <td th:text="${sale.staffId}"></td>
+                </tr>
+                <tr>
+                    <th>担当スタッフ名</th>
+                    <td th:text="${sale.staffName}"></td>
+                </tr>
+                <tr>
+                    <th>合計金額</th>
+                    <td th:text="${#numbers.formatInteger(sale.amount, 1, 'COMMA') + '円'}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 商品の内訳 -->
+        <h2>商品内訳</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>商品名</th>
+                    <th>単価</th>
+                    <th>数量</th>
+                    <th>小計</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- 商品内訳を1件ずつ表示する -->
+                <tr th:each="detail : ${details}">
+                    <td th:text="${detail.productName}"></td>
+                    <td th:text="${#numbers.formatInteger(detail.unitPrice, 1, 'COMMA') + '円'}"></td>
+                    <td th:text="${detail.quantity}"></td>
+                    <td th:text="${#numbers.formatInteger(detail.subtotal, 1, 'COMMA') + '円'}"></td>
+                </tr>
+
+                <!-- 商品内訳が存在しない場合 -->
+                <tr th:if="${#lists.isEmpty(details)}">
+                    <td colspan="4">商品内訳がありません。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 売上一覧に戻る -->
+        <a th:href="@{/sales}">売上一覧に戻る</a>
+
+    </main>
+
+    <footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+</html>

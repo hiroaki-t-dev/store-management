@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+    <th:block th:replace="~{fragment :: title('スタッフ別売上一覧')}"></th:block>
+</head>
+<body>
+    <header th:replace="~{fragment :: header}"></header>
+    <nav th:replace="~{fragment :: nav}"></nav>
+    <main>
+        <h1>スタッフ別売上一覧</h1>
+
+        <div th:if="${successMsg}" th:text="${successMsg}"></div>
+        <div th:if="${failedMsg}" th:text="${failedMsg}"></div>
+
+        <section>
+            <h2>今月の売上</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>スタッフID</th>
+                        <th>スタッフ名</th>
+                        <th>売上合計</th>
+                    </tr>
+                </thead>
+                <tbody>
+					<tr th:each="summary : ${monthlySummaries}"
+					th:onclick="|location.href='@{/admin/staff/{id}/sales(id=${summary.staffId})}'|"
+					style="cursor: pointer;">
+                        <td th:text="${summary.staffId}"></td>
+                        <td th:text="${summary.staffName}"></td>
+                        <td th:text="${#numbers.formatInteger(summary.totalAmount, 1, 'COMMA') + '円'}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(monthlySummaries)}">
+                        <td colspan="3">今月の売上データがありません。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>年間の売上</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>スタッフID</th>
+                        <th>スタッフ名</th>
+                        <th>売上合計</th>
+                    </tr>
+                </thead>
+                <tbody>
+					<tr th:each="summary : ${annualSummaries}"
+					th:onclick="|location.href='@{/admin/staff/{id}/sales(id=${summary.staffId})}'|"
+					style="cursor: pointer;">
+                        <td th:text="${summary.staffId}"></td>
+                        <td th:text="${summary.staffName}"></td>
+                        <td th:text="${#numbers.formatInteger(summary.totalAmount, 1, 'COMMA') + '円'}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(annualSummaries)}">
+                        <td colspan="3">年間の売上データがありません。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer th:replace="~{fragment :: footer}"></footer>
+</body>
+</html>

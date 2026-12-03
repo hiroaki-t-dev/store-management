@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+    <th:block th:replace="~{fragment :: title('マイダッシュボード')}"></th:block>
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <header th:replace="~{fragment :: header}"></header>
+
+    <!-- USER専用ナビゲーション -->
+    <nav th:replace="~{fragment :: nav}"></nav>
+
+    <main class="container">
+
+        <h1>マイダッシュボード</h1>
+		<!-- ログイン成功メッセージ -->
+		<div th:if="${successMsg}" th:text="${successMsg}"></div>
+
+        <h2 th:text="${dashboard.currentMonth} + ' の売上状況'">
+            2026-11 の売上状況
+        </h2>
+
+        <div class="dashboard-cards">
+
+            <!-- 今月の売上 -->
+            <div class="dashboard-card">
+                <h3>今月の売上</h3>
+                <p class="dashboard-value">
+                    <span th:text="${#numbers.formatInteger(
+                        dashboard.monthlySalesAmount, 1, 'COMMA')}">
+                        0
+                    </span> 円
+                </p>
+            </div>
+
+            <!-- 個人目標 -->
+            <div class="dashboard-card">
+                <h3>今月の目標</h3>
+
+                <p class="dashboard-value"
+                   th:if="${dashboard.targetAmount != null}">
+                    <span th:text="${#numbers.formatInteger(
+                        dashboard.targetAmount, 1, 'COMMA')}">
+                        0
+                    </span> 円
+                </p>
+
+                <p th:if="${dashboard.targetAmount == null}">
+                    目標未設定
+                </p>
+
+                <a th:href="@{/my/target}">
+                    目標を設定する
+                </a>
+            </div>
+
+            <!-- 達成率 -->
+            <div class="dashboard-card">
+                <h3>目標達成率</h3>
+
+                <p class="dashboard-value"
+                   th:if="${dashboard.achievementRate != null}">
+                    <span th:text="${dashboard.achievementRate}">
+                        0.00
+                    </span> %
+                </p>
+
+                <p th:if="${dashboard.achievementRate == null}">
+                    目標を設定すると表示されます
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 共通フッター -->
+    <footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+</html>

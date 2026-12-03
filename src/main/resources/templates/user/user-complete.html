@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: title('ユーザー登録完了')}"></th:block>
+</head>
+
+<body>
+	<header th:replace="~{fragment :: header}"></header>
+	<nav th:replace="~{fragment :: nav}"></nav>
+	<a th:href="@{/users/user-form}">
+	    続けてユーザーを登録する
+	</a>
+	<main>
+		<h1>登録が完了しました</h1>
+		<div>
+			<p>ログインID：<span th:text="${username}"></span></p>
+			<p>初期パスワード：<span th:text="${initialPassword}"></span></p>
+			<p>初期パスワードは今回のみ表示されます。必ず控えてください。</p>
+			<p>この画面を離れると再表示できません。</p>
+		</div>
+	</main>
+	<footer th:replace="~{fragment :: footer}"></footer>
+
+</body>
+
+</html>

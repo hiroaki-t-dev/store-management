@@ -1,0 +1,823 @@
+
+/* ========================================
+   売上管理システム 共通スタイル
+   ======================================== */
+
+:root {
+    color-scheme: light;
+    --color-primary: #24476b;
+    --color-primary-dark: #193550;
+    --color-accent: #3979ad;
+    --color-accent-light: #eaf3fa;
+    --color-background: #f3f6fa;
+    --color-surface: #ffffff;
+    --color-text: #263445;
+    --color-muted: #687789;
+    --color-border: #dce4ec;
+    --color-success: #237a55;
+    --color-success-bg: #eaf6ef;
+    --color-danger: #b83b43;
+    --color-danger-bg: #fff0f0;
+    --color-warning: #946200;
+    --shadow-card: 0 5px 18px rgba(27, 50, 75, 0.07);
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    background: var(--color-background);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP",
+        "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+/* 共通ヘッダー */
+
+body>header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 76px;
+    padding: 14px max(24px, calc((100% - 1200px) / 2));
+    color: #fff;
+    background: linear-gradient(115deg, var(--color-primary-dark), var(--color-primary));
+    box-shadow: 0 3px 12px rgba(18, 42, 65, 0.16);
+}
+
+body>header h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+}
+
+body>header form {
+    width: auto;
+    margin: 0;
+}
+
+body>header button {
+    padding: 8px 16px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 8px;
+}
+
+body>header button:hover {
+    background: rgba(255, 255, 255, 0.23);
+}
+
+/* 共通ナビゲーション */
+
+body>nav {
+    padding: 0 max(24px, calc((100% - 1200px) / 2));
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+body>nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+}
+
+body>nav li {
+    margin: 0;
+}
+
+body>nav a {
+    display: block;
+    padding: 9px 13px;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+body>nav a:hover {
+    color: var(--color-primary-dark);
+    background: var(--color-accent-light);
+}
+
+/* メイン領域・独自コンテナ */
+
+main,
+.container {
+    width: min(1200px, calc(100% - 48px));
+    margin: 34px auto 48px;
+    padding: 30px;
+    background: var(--color-surface);
+    border: 1px solid rgba(220, 228, 236, 0.8);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+}
+
+.container {
+    margin-top: 40px;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--color-primary-dark);
+    line-height: 1.4;
+}
+
+main>h1,
+.container>h1 {
+    margin: 0 0 26px;
+    padding-bottom: 15px;
+    font-size: 25px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--color-border);
+}
+
+h2 {
+    margin: 28px 0 16px;
+    font-size: 19px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+hr {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+/* リンク */
+
+a {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+main>a,
+.container>a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    margin: 0 8px 14px 0;
+    padding: 8px 15px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--color-accent-light);
+    border: 1px solid #d4e5f3;
+    border-radius: 8px;
+}
+
+main>a:hover,
+.container>a:hover {
+    background: #dcecf8;
+}
+
+/* フォーム */
+
+form {
+    width: 100%;
+    margin: 18px 0;
+}
+
+main>form,
+.container>form {
+    max-width: 680px;
+    padding: 22px;
+    background: #fbfcfe;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+form>div {
+    margin-bottom: 17px;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: #34465a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    font: inherit;
+    color: var(--color-text);
+    background: #fff;
+    border: 1px solid #cbd6e1;
+    border-radius: 7px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(57, 121, 173, 0.13);
+}
+
+input[readonly] {
+    color: var(--color-muted);
+    background: #f0f3f6;
+    cursor: not-allowed;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    min-height: 0;
+    margin: 0 5px 0 0;
+    accent-color: var(--color-accent);
+}
+
+label:has(input[type="radio"]),
+label:has(input[type="checkbox"]) {
+    margin: 5px 16px 5px 0;
+    font-weight: 500;
+}
+
+/* ボタン */
+
+button,
+input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+/* 削除操作は赤系で区別 */
+
+td form button,
+button.delete-button {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+td form button:hover,
+button.delete-button:hover {
+    background: #922d35;
+    border-color: #922d35;
+}
+
+/* 入力エラー */
+
+.error,
+form p.error,
+form div:has(> span[th\:errors]) {
+    color: var(--color-danger);
+}
+
+form [th\:errors],
+.error {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+/* 一覧テーブル */
+
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+thead th {
+    padding: 13px 14px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    background: var(--color-primary);
+    border-bottom: 1px solid var(--color-primary);
+}
+
+tbody td {
+    padding: 12px 14px;
+    font-size: 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e8edf2;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #eef5fb;
+}
+
+td form {
+    display: inline-block;
+    width: auto;
+    margin: 3px 4px 3px 0;
+    vertical-align: middle;
+}
+
+td form button {
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 13px;
+}
+
+td a {
+    font-weight: 600;
+}
+
+/* 一覧画面の編集ボタン */
+
+td a.edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    margin: 3px 4px 3px 0;
+    padding: 6px 11px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+}
+
+td a.edit-button:hover {
+    color: #fff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* 一覧画面の操作ボタン */
+
+.action-cell {
+    white-space: nowrap;
+}
+
+.action-cell a.edit-button,
+.action-cell form {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+}
+
+.action-cell form {
+    width: auto;
+    margin: 3px 0 3px 4px;
+}
+
+.action-cell button {
+    white-space: nowrap;
+}
+
+/* テーブルの横スクロール共通設定 */
+
+.table-wrapper,
+.audit-table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 監査ログのJSON表示 */
+
+.audit-table {
+    min-width: 900px;
+}
+
+.json-cell {
+    max-width: 280px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+}
+
+/* ダッシュボード */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0 30px;
+}
+
+.dashboard-card {
+    min-width: 0;
+    padding: 22px;
+    background: linear-gradient(145deg, #fff, #f4f8fc);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-accent);
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(27, 50, 75, 0.05);
+}
+
+.dashboard-card h3 {
+    margin: 0 0 12px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.dashboard-value {
+    margin: 0 0 14px;
+    color: var(--color-primary-dark);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    word-break: break-word;
+}
+
+.dashboard-card a {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* グラフ */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    margin: 18px 0 28px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+/* フラッシュメッセージ・エラー画面 */
+
+main>div:has(+ table),
+main>div:has(+ form),
+main>div:has(+ div) {
+    margin: 12px 0;
+}
+
+/* フッター */
+
+body>footer {
+    padding: 22px 24px;
+    color: var(--color-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 403などの単独エラー画面 */
+
+body:has(> h1) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+body:has(> h1)>h1,
+body:has(> h1)>p,
+body:has(> h1)>a {
+    width: min(520px, 100%);
+}
+
+body:has(> h1)>h1 {
+    margin: 0;
+    padding: 30px 30px 12px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+}
+
+body:has(> h1)>p {
+    margin: 0;
+    padding: 8px 30px 22px;
+    background: #fff;
+    border-right: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+}
+
+body:has(> h1)>a {
+    margin: 0;
+    padding: 0 30px 30px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+}
+
+/* 売上の商品入力欄 */
+
+.sales-item-row {
+    margin-bottom: 16px;
+}
+
+.sales-item-input-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(90px, 0.7fr) 70px;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+/* 商品選択欄 */
+
+.product-select {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.product-select label {
+    margin-bottom: 6px;
+}
+
+.product-select select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* 手入力の商品名 */
+
+.product-name-input {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.product-name-input label {
+    margin-bottom: 6px;
+}
+
+.product-name-input input {
+    width: 100%;
+}
+
+/* 手入力の単価・通常商品の単価表示 */
+
+.unit-price-input,
+.unit-price-display {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* 単価ラベル */
+
+.unit-price-input label,
+.unit-price-display label {
+    margin-bottom: 6px;
+}
+
+/* 手入力の販売単価 */
+
+.unit-price-input {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.unit-price-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.unit-price-field input {
+    width: 100px;
+    box-sizing: border-box;
+}
+
+/* 通常商品の単価表示 */
+
+.unit-price-display .unit-price {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+}
+
+/* 数量 */
+
+.quantity-input {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+}
+
+.quantity-input label {
+    margin-bottom: 6px;
+}
+
+.quantity-input input {
+    width: 100%;
+}
+
+/* 商品ごとの金額表示 */
+
+.sales-item-price {
+    margin: 4px 0 16px;
+}
+
+/* 商品行の削除ボタン */
+
+.remove-item-button {
+    width: 70px;
+    min-width: 70px;
+}
+
+/* タブレット */
+
+@media (max-width: 900px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main,
+    .container {
+        padding: 24px;
+    }
+
+    body>nav ul {
+        gap: 2px;
+    }
+
+    body>nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
+/* スマートフォン */
+
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    body>header {
+        min-height: 64px;
+        padding: 12px 16px;
+    }
+
+    body>header h1 {
+        font-size: 17px;
+    }
+
+    body>header button {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    body>nav {
+        padding: 0 12px;
+    }
+
+    body>nav ul {
+        gap: 2px;
+    }
+
+    body>nav a {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    main,
+    .container {
+        width: calc(100% - 24px);
+        margin: 18px auto 28px;
+        padding: 18px 14px;
+        border-radius: 9px;
+    }
+
+    main>h1,
+    .container>h1 {
+        margin-bottom: 20px;
+        font-size: 21px;
+    }
+
+    main>form,
+    .container>form {
+        padding: 16px 12px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dashboard-card {
+        padding: 17px;
+    }
+
+    .chart-container {
+        height: 280px;
+        padding: 10px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 10px 11px;
+    }
+
+    /* 一覧画面の操作ボタン */
+
+    td form {
+        display: inline-flex;
+        width: auto;
+        margin: 3px 4px 3px 0;
+        vertical-align: middle;
+    }
+
+    td form button,
+    td a.edit-button {
+        white-space: nowrap;
+        min-width: max-content;
+    }
+
+    body>footer {
+        padding: 18px 12px;
+    }
+
+    /* 商品入力欄をスマートフォンでは2列にする */
+
+    .sales-item-input-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .remove-item-button {
+        width: 100%;
+    }
+}
